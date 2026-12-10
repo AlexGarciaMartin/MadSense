@@ -1,73 +1,34 @@
-# MadSense 0.5.5
+# MadSense
 
 Abre MadSense, enciende tu DualSense y abre el juego. La app espera al mando, conecta por Bluetooth y recupera la conexión automáticamente. Debe estar emparejado previamente en Windows. Esta versión controla un mando y es 100 % Bluetooth: por cable el juego usa el DualSense en nativo sin necesitar MadSense.
 
-**[Descargar el instalador de Windows](https://github.com/AlexGarciaMartin/MadSense/releases/download/v0.5.5/MadSense-0.5.5-Setup.exe)** · [Notas y SHA-256](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.5)
+**[Descargar MadSense para Windows · última versión](https://github.com/AlexGarciaMartin/MadSense/releases/latest)**
+
+En **Assets** están el instalador `MadSense-<versión>-Setup.exe` y su archivo `.sha256`. Las notas están en esa misma página.
 
 **App e instalador en seis idiomas:** English · Español · Français · Deutsch · Italiano · Português Brasileiro. El instalador detecta el idioma de Windows y permite elegir otro. La app también permite cambiarlo desde el menú de la bandeja.
 
-## Novedades de 0.5.5: juegos y mods
+## Juegos y mods
 
-Biblioteca y mods integrados en la app. Detalle técnico en `docs/games-and-mods-plan.md`.
+Abre **Juegos** desde la cabecera o la bandeja. La biblioteca detecta juegos de Steam, Epic, GOG, Ubisoft Connect, Xbox y otras instalaciones de Windows. También puedes añadir una carpeta manualmente.
 
-- **JUEGOS**, una pantalla nueva integrada en la misma ventana, desde la cabecera y la bandeja: todos los juegos instalados (Steam, Epic, GOG, Ubisoft Connect, Xbox, los que dejan rastro en Windows y los que viven sueltos: en una carpeta `Games` o `Juegos` de un disco, al lado de lo que ya instaló un launcher, o en la carpeta que tú añadas con un botón) con lo que cada uno hace con el DualSense por sí mismo, según PCGamingWiki, y el mod comunitario que existe cuando no es nativo. Si MadSense puede instalarlo, un botón: descarga el release del autor desde GitHub, lo verifica (tamaño y SHA-256) y lo deja listo; los helpers se arrancan solos con el juego y se cierran al salir. Los mods tras un inicio de sesión (Nexus) o con cargador externo se muestran con su página y sus pasos.
-- **Mods DSX sin DSX.** MadSense escucha el protocolo UDP que los mods de la comunidad usan con DSX (puerto 6969) y aplica sus gatillos, barra de luz y LED al mando, con prioridad sobre el juego, en modo DualSense y en modo Xbox. La lámpara MOD se enciende mientras un mod envía efectos.
+- Cada ficha muestra primero el soporte nativo del DualSense, con PCGamingWiki como fuente, y ofrece los mods opcionales en una vista separada.
+- La ficha del mod distingue **instalar**, **preparar** y **abrir/probar**. Los auxiliares no arrancan automáticamente hasta completar la preparación del juego. Si un mod requiere un cargador externo o iniciar sesión para descargarlo, la ficha muestra los pasos.
+- Los mods compatibles con el protocolo UDP de DSX pueden controlar gatillos y luces sin tener DSX abierto. MadSense distingue entre esperar y recibir datos; recibirlos no confirma qué mod los envía ni que el mando reproduzca el efecto.
 
-- **Una interfaz más coherente:** navegación Mando/Juegos en la misma ventana, filtros con selección única, títulos de lista en seminegrita y más aire entre controles.
-- **Preparación de mods:** selector cuando hay varias opciones, preferencias por juego, comprobación del receptor y auxiliares aislados por instalación.
+Más detalles en [Juegos y mods](docs/games-and-mods-plan.md).
 
-## Novedades de 0.4.9
+## Novedades recientes
+
+- [0.5.7](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.7): pausa y reanudación pasan a un icono accesible por teclado en la esquina inferior derecha. El bloque de Juegos y versión sube ligeramente.
+- [0.5.6](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.6): soporte nativo primero y mods paso a paso. Se excluye el mod antiguo de GTA V de Enhanced y se retira dr2ds de nuevas instalaciones; las copias existentes se pueden desinstalar.
+- [0.5.5](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.5): se incorporan la biblioteca de Juegos, el catálogo de mods y su integración con el mando.
+
+## Actualizar MadSense
 
 **Actualiza desde MadSense.** Al detectar una nueva versión, pulsa **Actualizar**: la app descarga el paquete en su caché, verifica su firma e integridad, libera el mando, se cierra, instala y vuelve a abrirse conservando tus ajustes. No abre el navegador ni deja instaladores en Descargas. Confirma fuera de una partida; no se instala sin tu permiso.
 
-La versión 0.4.7 y anteriores necesitan instalar esta versión una vez para incorporar el nuevo actualizador. Si vienes de las pruebas 0.4.8.x, sal de la app e instala la 0.5.5 encima, sin desinstalar ni borrar preferencias o controladores. La versión estable deja de consultar el canal preview.
-
-## Novedades de 0.4.7
-
-El estado de batería muestra **Cargando** mientras el mando recibe carga y **Carga completa** al terminar, tanto en la ventana como en la bandeja. Evita mostrar un engañoso 0 % durante la carga. Disponible en los seis idiomas; se conserva el porcentaje cuando funciona con batería.
-
-## Novedades de 0.4.6
-
-MadSense comprueba las actualizaciones una sola vez por arranque, 15 segundos después de iniciarse. Dejarla abierta o recuperar la ventana desde la bandeja no vuelve a consultar. **Buscar actualizaciones** sigue disponible en el menú de la bandeja para comprobarlo cuando quieras.
-
-## Novedades de 0.4.5
-
-Se incorporaron los avisos de nuevas versiones: el recuadro de versión ofrece la descarga y aparece un punto en el icono de la bandeja. También se añadió **Buscar actualizaciones** a ese menú.
-
-El aviso no abre ventanas ni interrumpe el mando. Al pulsarlo se abre la descarga del instalador oficial en el navegador: ejecútalo cuando termines de jugar; conserva tus ajustes. No instala actualizaciones automáticamente. Quienes usen `0.4.4` o una versión anterior deben actualizar una vez para incorporar estos avisos.
-
-## Novedades de 0.4.4
-
-Corregido el repintado al redimensionar o maximizar la ventana: el recuadro Bluetooth/versión ya no aparece duplicado o cortado. La cabecera, el panel del mando, los botones y la actividad se vuelven a dibujar completos con su nuevo tamaño. Se mantienen el diseño y el funcionamiento del mando.
-
-## Novedades de 0.4.3
-
-El selector de idioma pasa exclusivamente al menú de la bandeja y deja libre la parte inferior de la ventana. La app conserva el idioma elegido en el instalador o detectado en Windows y cualquier preferencia ya guardada. El cambio manual sigue siendo inmediato, sin reconectar el mando.
-
-## Novedades de 0.4.2
-
-- **La app completa en seis idiomas:** ventana, bandeja, estados de conexión, avisos y mensajes propios del puente. Los diagnósticos originales de Windows o de componentes externos pueden conservar su idioma de origen.
-- **Cambio al instante**, sin cerrar la app, reconectar el mando ni interrumpir el juego. También se actualizan el estado y la última actividad que ya estaban en pantalla.
-- **Idioma guardado.** En una instalación nueva, la app toma como predeterminado el idioma elegido en el instalador. Si ya habías elegido uno en MadSense, una actualización lo respeta, junto con el modo y el nivel del altavoz.
-- **Automático (Windows)** sigue el idioma de Windows; si no está entre los seis admitidos, usa inglés. La selección manual se recuerda para las siguientes aperturas.
-- Las traducciones se incluyen en la app. No se descargan al cambiar de idioma y no modifican el procesamiento de entradas, hápticos, gatillos o audio.
-
-La versión 0.4.1 incorporó esos seis idiomas al instalador, incluido el arte lateral, los avisos y la desinstalación. La 0.4.2 los añade a la propia app.
-
-## Novedades de 0.4
-
-- **Puente por eventos.** Pausar, reanudar y cambiar de modo se ejecutan al instante (antes podían esperar hasta un segundo). Windows avisa cuando aparece o desaparece un dispositivo y MadSense reintenta en ese momento: desde abrir el exe hasta "Listo para jugar" se midieron 1,0 s. Si el mando se apaga o pierde el enlace, la lectura falla y el puente se libera al momento en vez de esperar cinco segundos de silencio.
-- **Prioridad de tiempo real.** El proceso corre en prioridad "por encima de lo normal" y el lector de entrada y la bomba de audio/hápticos Bluetooth se registran en MMCSS (las mismas clases de planificación que usa el audio profesional en Windows), para mantener la cadencia aunque el juego sature la CPU. La bomba corre en hilo propio y espera cada tick con un temporizador de alta resolución (0,27 ms de media de desvío medido) en vez de girar el último milisegundo.
-- **La ventana te dice qué está haciendo el juego.** En la franja LINK hay tres lámparas: HÁPTICOS (el juego envía vibración nativa), GATILLOS (hay un efecto adaptativo aplicado) y AUDIO (el juego tiene abierto el altavoz/hápticos del mando). En modo Xbox, VIBRACIÓN. La línea inferior lleva hora y registra "Listo para jugar", la pausa y los cambios de auriculares.
-- **Batería.** La bandeja muestra el nivel y avisa una vez por ciclo al bajar del 15 %.
-- **Iniciar con Windows** desde el menú de la bandeja: arranca oculto (`--tray`) y conecta el mando sin que tengas que abrir nada.
-- Si el DualSense está enchufado por USB, lo dice claramente en vez de "esperando": por cable ya va en nativo.
-- Corregido un test del núcleo que fallaba por el nombre de la opción `strict_native_haptics` en `controllers.json` (ahora en el mismo estilo que el resto).
-- **Latencia háptica medida de verdad y recortada 30 ms.** `tools/HapticLatencyProbe` manda un impulso háptico (por el DualSense virtual, como un juego, o directo al mando) y detecta la sacudida en el acelerómetro del mando físico: latencia real hasta el actuador, sin equipo externo. Con ella se descubrió que el quinto byte del bloque de sesión Bluetooth fija cuánto háptico retiene el firmware del mando antes de sonar: con el valor de referencia que envían todos los puentes (0x40) el mando tarda 74 ms desde que recibe el informe; con 0x20, 42 ms y la misma continuidad. MadSense envía ahora 0x20 en ese byte (los cuatro del altavoz siguen en 0x40). Camino completo juego → actuador: 72-79 ms de mediana frente a 109-114 antes y 117-120 del puente comercial de referencia, mismo mando y misma noche. `MADSENSE_BT_HAPTIC_BUFFER=0x10` da 67 ms pero corta un 4 % de la vibración continua; por eso no es el valor por defecto. Estudio completo en `evidence/comparison/haptic-latency-audit.txt`.
-- **Altavoz escuchado y a su volumen real (01-11-2026).** El altavoz por Bluetooth se oyó por primera vez con `HapticLatencyProbe --speaker-test`, que manda pitidos por el DualSense virtual igual que un juego, sin tocar el mando físico. Sonaba bajo: MadSense enviaba 0x50 en el byte de volumen y el mando admite hasta 0x64, el tope que usan otras soluciones. Ahora se envía 0x64. Aun así el parry seguía sonando bajo: una escalera de tonos directa al mando mostró que la palanca real es la preganancia del altavoz (audio control 2, de 0 a 7), que la librería dejaba en 2; MadSense envía 7 (`speaker_pre_gain` en `controllers.json`). El audio que llega mientras el canal calienta se recorta a los tres bloques más recientes en vez de reproducirse troceado. Queda un chasquido al abrir el canal del altavoz coincidiendo con sonido (el mando enciende el amplificador); con el canal ya abierto no se produce, y un juego lo abre con silencio al arrancar. Detalle en `evidence/speaker-audit.txt`.
-- **Nivel del altavoz desde la ventana y la bandeja.** Fila ALTAVOZ DEL MANDO con ALTO, BAJO y APAGADO; el mismo menú en el icono de la bandeja. Cambia al instante, sin reconectar ni reiniciar el juego, y se recuerda. Cada nivel es una pareja fija de volumen y preganancia del mando (ALTO 0x64/7, BAJO 0x64/2, APAGADO 0/0). La preganancia alimenta el compresor del altavoz, así que sus pasos no son uniformes: un nivel intermedio (4) se probó y sonaba casi como ALTO, por eso hay tres niveles con hueco real y no un deslizador. En modo Xbox la fila se desactiva. `preferences.json` guarda ahora `{"mode","speaker"}`; el fichero antiguo con solo el modo se sigue leyendo.
-
-Detalles y mediciones en `RESULTADOS.txt`, `evidence/v04-validation.txt`, `evidence/comparison/haptic-latency-audit.txt` y `evidence/speaker-audit.txt`.
+Si usas una versión anterior a 0.4.9 (incluidas las pruebas 0.4.8.x), cierra MadSense desde la bandeja e instala [la última versión](https://github.com/AlexGarciaMartin/MadSense/releases/latest) encima. No hace falta desinstalar ni borrar preferencias o controladores. La versión estable no consulta el canal de pruebas.
 
 ## Instalación en un PC nuevo
 
@@ -76,7 +37,7 @@ El nuevo instalador requiere **Windows 10 22H2 o Windows 11, x64 (Intel o AMD)**
 - **USBip** (usbip-win2 0.9.8.1, BSD-2): presenta el DualSense virtual por USB.
 - **HidHide** (Nefarius 1.5.230, MIT): oculta el mando físico para que el juego no lo vea dos veces.
 
-1. Descarga y ejecuta **`MadSense-0.4.6-Setup.exe`** y elige tu idioma. No necesitas descomprimir carpetas ni ejecutar un `.cmd`.
+1. Descarga el archivo `MadSense-<versión>-Setup.exe` de la [última versión](https://github.com/AlexGarciaMartin/MadSense/releases/latest), ejecútalo y elige tu idioma. No necesitas descomprimir carpetas ni ejecutar un `.cmd`.
 2. Elige si quieres un acceso directo en el escritorio y pulsa **Instalar**. La aplicación se instala para tu usuario en `%LOCALAPPDATA%\Programs\MadSense`; también aparece en el menú Inicio.
 3. Si los controladores necesitan instalación o reparación, Windows pide permiso de administrador solo para ese paso. Se comprueban sus versiones, estado, SHA-256 y firmas antes de ejecutar los paquetes oficiales. Si cambia USBip o HidHide, el asistente pide reiniciar antes de abrir MadSense.
 4. Empareja el DualSense por Bluetooth en Windows (Configuración → Bluetooth y dispositivos).
@@ -85,7 +46,7 @@ Para desinstalar, abre **Configuración → Aplicaciones → Aplicaciones instal
 
 Actualizar no debe cerrar otra copia de desarrollo: el mantenimiento se dirige a la ruta concreta que se va a modificar. Si esa copia antigua no admite el cierre seguro, el asistente pide cerrarla desde la bandeja antes de continuar. No abre otra MadSense al terminar si ya hay una abierta.
 
-La release `v0.4.6` distribuye el instalador de Windows. El ZIP de `v0.4` se conserva como descarga histórica. Las pruebas realizadas y sus límites están en [`setup/README.md`](setup/README.md).
+El ZIP de `v0.4` es una descarga histórica, no el instalador actual. Consulta el [procedimiento y la matriz de pruebas del instalador](setup/README.md).
 
 ## Uso
 
@@ -93,7 +54,7 @@ La release `v0.4.6` distribuye el instalador de Windows. El ZIP de `v0.4` se con
 2. Abre MadSense (menú Inicio, o `app/MadSense.exe`).
 3. Pulsa PS en el mando. Espera **Listo para jugar**.
 4. Abre el juego. Cerrar o minimizar la ventana deja MadSense en la bandeja.
-5. **Pausar** libera el mando. Para salir completamente: botón derecho en el icono de la bandeja → **Salir y liberar el mando**.
+5. Pulsa el icono **Pausar** abajo a la derecha para liberar el mando; se convierte en **Reanudar**. También puedes hacerlo desde la bandeja. Para salir del todo: botón derecho en el icono de la bandeja → **Salir y liberar el mando**.
 
 MadSense no necesita administrador para funcionar, solo el instalador para los controladores. No modifica la firma de controladores ni toca Steam.
 
@@ -107,7 +68,7 @@ Con Windows x64 y el SDK de .NET 10:
 .\tools\build-installer.ps1
 ```
 
-Genera `dist\installer\MadSense-0.4.6-Setup.exe`, su `.sha256` y un `.json` con versión, compilador, commit y dependencias. Publica primero la app en una carpeta nueva de `.build/`, por lo que no sobrescribe la copia de desarrollo de `app/` que pueda estar abierta. Si no encuentra `ISCC.exe`, usa el compilador portable **Tools.InnoSetup 7.1.0** de NuGet con SHA-256 fijado. Los controladores también se descargan y verifican durante la compilación para incluirlos en el EXE.
+Lee la versión de `src/MadSense.csproj` y genera `dist\installer\MadSense-<versión>-Setup.exe`, su `.sha256` y un `.json` con versión, compilador, commit y dependencias. Publica primero la app en una carpeta nueva de `.build/`, por lo que no sobrescribe la copia de desarrollo de `app/` que pueda estar abierta. Si no encuentra `ISCC.exe`, usa el compilador portable **Tools.InnoSetup 7.1.0** de NuGet con SHA-256 fijado. Los controladores también se descargan y verifican durante la compilación para incluirlos en el EXE.
 
 Opciones disponibles:
 
@@ -117,9 +78,9 @@ Opciones disponibles:
 .\tools\build-installer.ps1 -InstallerTestBuild
 ```
 
-`-PublishDirectory` reutiliza una publicación completa ya creada; comprueba que corresponda al código que quieres empaquetar. `-DependencyDirectory` selecciona la caché de paquetes oficiales, que se siguen verificando. `-InstallerTestBuild` genera **`MadSense-0.4.6-Setup-TEST.exe`** con identidad y carpeta separadas, controladores simulados y sin abrir la app al terminar: sirve para probar el asistente, no para distribuirlo ni validar el hardware.
+`-PublishDirectory` reutiliza una publicación completa ya creada; comprueba que corresponda al código que quieres empaquetar. `-DependencyDirectory` selecciona la caché de paquetes oficiales, que se siguen verificando. `-InstallerTestBuild` genera **`MadSense-<versión>-Setup-TEST.exe`** con identidad y carpeta separadas, controladores simulados y sin abrir la app al terminar: sirve para probar el asistente, no para distribuirlo ni validar el hardware.
 
-`build.ps1` sigue publicando la app de desarrollo en `app/`; `test.ps1` ejecuta las pruebas del puente (`-Hardware` requiere el mando conectado y MadSense cerrada). Las pruebas específicas y el procedimiento manual del instalador están en [`setup/README.md`](setup/README.md). `tools/build-release.ps1` corresponde al empaquetado ZIP histórico. Publicación y licencias: [`PUBLICAR.md`](PUBLICAR.md).
+`build.ps1` sigue publicando la app de desarrollo en `app/`; `test.ps1` ejecuta las pruebas del puente (`-Hardware` requiere el mando conectado y MadSense cerrada). Las pruebas específicas y el procedimiento manual del instalador están en [`setup/README.md`](setup/README.md). `tools/build-release.ps1` llama al mismo empaquetador del instalador. Publicación y licencias: [`PUBLICAR.md`](PUBLICAR.md).
 
 ## Qué modo elegir
 
@@ -148,15 +109,17 @@ Cambia de modo **antes** de abrir el juego. No se cambian identidades al detecta
 
 ## Qué queda sin garantizar
 
-No se ha demostrado equivalencia total con una PS5 ni con otros puentes, ni compatibilidad del 100 % de juegos. Las pruebas automatizadas validan protocolo, Windows y escrituras al hardware; no sustituyen sentir el mando o medir con equipo externo. El altavoz se ha escuchado con pitidos de prueba, no todavía con el sonido de un juego.
+No se ha demostrado equivalencia total con una PS5 ni compatibilidad universal. La evidencia histórica del altavoz incluye pitidos y una observación en Stellar Blade, no una validación de audio o efectos físicos en todos los juegos ni en cada release.
 
-La conversión Bluetooth utiliza Opus para audio y 3 kHz/8 bits para hápticos. El altavoz mantiene ocho paquetes Opus de calentamiento; los hápticos nativos ya se envían desde el primer paquete. No es audio USB bit a bit. Las colas son acotadas y descartan contenido antiguo bajo sobrecarga para evitar retraso acumulado. La latencia física se ha medido para los hápticos (ver Novedades); la del altavoz, no.
+La conversión Bluetooth utiliza Opus para audio y 3 kHz/8 bits para hápticos. El altavoz mantiene ocho paquetes Opus de calentamiento; los hápticos nativos ya se envían desde el primer paquete. No es audio USB bit a bit. Las colas son acotadas y descartan contenido antiguo bajo sobrecarga para evitar retraso acumulado. La latencia física se ha medido para los hápticos (ver el historial); la del altavoz, no.
 
 No hay captura del micrófono físico por Bluetooth. El endpoint virtual de captura no prueba lo contrario. El jack y la reconexión física apagando/encendiendo requieren comprobación manual; el cambio de ruta por detección del jack está implementado. Edge tiene su variante, pero solo se ha probado hardware DualSense normal. El firmware y algunos informes de características virtuales siguen siendo valores de referencia; la calibración física sí se copia.
 
 ## Código y pruebas
 
-`src/` contiene la app y los recursos. `vendor/DualSenseClient/` contiene el núcleo GPLv3 y sus modificaciones. La interfaz original no se compila. `tests/`, `test-results/` y `evidence/` contienen pruebas, resultados y auditorías. Consulta `RESULTADOS.txt` para la validación final de esta sesión.
+`src/` contiene la app y los recursos. `vendor/DualSenseClient/` contiene el núcleo GPLv3 y sus modificaciones. La interfaz original no se compila. `tests/` contiene las suites y `evidence/` recoge auditorías; `test-results/` es una carpeta local excluida de Git. [`RESULTADOS.txt`](RESULTADOS.txt) recoge pruebas históricas, no la validación de la release actual.
+
+Las [notas de la 0.5.7](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.7) registran 245 pruebas de la app, comprobaciones del instalador en seis idiomas y una revisión visual aislada de pausa y reanudación. No equivalen a probar mods reales o sensaciones del mando dentro de juegos.
 
 Con .NET SDK 10: `./build.ps1`. Para pruebas físicas: `./test.ps1 -Hardware`, con MadSense y cualquier otra aplicación de mando cerradas y el mando encendido. Envía un tono y efectos suaves al mando; no ejecutar durante una partida.
 
@@ -193,3 +156,52 @@ Consulta `COMPARATIVA.txt` y `evidence/comparison/` para los resultados completo
 `--soak --diagnostic-audio` añade estadísticas locales de la cola USB de audio cada dos segundos. Está desactivado en la interfaz normal. La sonda reproducible está en `tools/MadSenseProbe`; requiere acceso al mando físico a través de HidHide y no forma parte del funcionamiento normal.
 
 Versión 0.3, muestra con Stellar Blade abierto y MadSense en bandeja: 1,21 % de CPU total en este PC de 20 procesadores lógicos y 96,75 MiB residentes. No comparable con la medición histórica sin juego. Detalles en `RESULTADOS.txt` y `evidence/performance-v03.txt`.
+
+## Historial de versiones anteriores
+
+### Novedades de 0.4.7
+
+El estado de batería muestra **Cargando** mientras el mando recibe carga y **Carga completa** al terminar, tanto en la ventana como en la bandeja. Evita mostrar un engañoso 0 % durante la carga. Disponible en los seis idiomas; se conserva el porcentaje cuando funciona con batería.
+
+### Novedades de 0.4.6
+
+MadSense comprueba las actualizaciones una sola vez por arranque, 15 segundos después de iniciarse. Dejarla abierta o recuperar la ventana desde la bandeja no vuelve a consultar. **Buscar actualizaciones** sigue disponible en el menú de la bandeja para comprobarlo cuando quieras.
+
+### Novedades de 0.4.5
+
+Se incorporaron los avisos de nuevas versiones: el recuadro de versión ofrece la descarga y aparece un punto en el icono de la bandeja. También se añadió **Buscar actualizaciones** a ese menú.
+
+En la 0.4.5, el aviso abría la descarga oficial en el navegador; todavía no existía el actualizador integrado. Quienes usen `0.4.4` o una versión anterior deben actualizar manualmente.
+
+### Novedades de 0.4.4
+
+Corregido el repintado al redimensionar o maximizar la ventana: el recuadro Bluetooth/versión ya no aparece duplicado o cortado. La cabecera, el panel del mando, los botones y la actividad se vuelven a dibujar completos con su nuevo tamaño. Se mantienen el diseño y el funcionamiento del mando.
+
+### Novedades de 0.4.3
+
+El selector de idioma pasa exclusivamente al menú de la bandeja y deja libre la parte inferior de la ventana. La app conserva el idioma elegido en el instalador o detectado en Windows y cualquier preferencia ya guardada. El cambio manual sigue siendo inmediato, sin reconectar el mando.
+
+### Novedades de 0.4.2
+
+- **La app completa en seis idiomas:** ventana, bandeja, estados de conexión, avisos y mensajes propios del puente. Los diagnósticos originales de Windows o de componentes externos pueden conservar su idioma de origen.
+- **Cambio al instante**, sin cerrar la app, reconectar el mando ni interrumpir el juego. También se actualizan el estado y la última actividad que ya estaban en pantalla.
+- **Idioma guardado.** En una instalación nueva, la app toma como predeterminado el idioma elegido en el instalador. Si ya habías elegido uno en MadSense, una actualización lo respeta, junto con el modo y el nivel del altavoz.
+- **Automático (Windows)** sigue el idioma de Windows; si no está entre los seis admitidos, usa inglés. La selección manual se recuerda para las siguientes aperturas.
+- Las traducciones se incluyen en la app. No se descargan al cambiar de idioma y no modifican el procesamiento de entradas, hápticos, gatillos o audio.
+
+La versión 0.4.1 incorporó esos seis idiomas al instalador, incluido el arte lateral, los avisos y la desinstalación. La 0.4.2 los añade a la propia app.
+
+### Novedades de 0.4
+
+- **Puente por eventos.** Pausar, reanudar y cambiar de modo se ejecutan al instante (antes podían esperar hasta un segundo). Windows avisa cuando aparece o desaparece un dispositivo y MadSense reintenta en ese momento: desde abrir el exe hasta "Listo para jugar" se midieron 1,0 s. Si el mando se apaga o pierde el enlace, la lectura falla y el puente se libera al momento en vez de esperar cinco segundos de silencio.
+- **Prioridad de tiempo real.** El proceso corre en prioridad "por encima de lo normal" y el lector de entrada y la bomba de audio/hápticos Bluetooth se registran en MMCSS (las mismas clases de planificación que usa el audio profesional en Windows), para mantener la cadencia aunque el juego sature la CPU. La bomba corre en hilo propio y espera cada tick con un temporizador de alta resolución (0,27 ms de media de desvío medido) en vez de girar el último milisegundo.
+- **La ventana te dice qué está haciendo el juego.** En la franja LINK hay tres lámparas: HÁPTICOS (el juego envía vibración nativa), GATILLOS (hay un efecto adaptativo aplicado) y AUDIO (el juego tiene abierto el altavoz/hápticos del mando). En modo Xbox, VIBRACIÓN. La línea inferior lleva hora y registra "Listo para jugar", la pausa y los cambios de auriculares.
+- **Batería.** La bandeja muestra el nivel y avisa una vez por ciclo al bajar del 15 %.
+- **Iniciar con Windows** desde el menú de la bandeja: arranca oculto (`--tray`) y conecta el mando sin que tengas que abrir nada.
+- Si el DualSense está enchufado por USB, lo dice claramente en vez de "esperando": por cable ya va en nativo.
+- Corregido un test del núcleo que fallaba por el nombre de la opción `strict_native_haptics` en `controllers.json` (ahora en el mismo estilo que el resto).
+- **Latencia háptica medida de verdad y recortada 30 ms.** `tools/HapticLatencyProbe` manda un impulso háptico (por el DualSense virtual, como un juego, o directo al mando) y detecta la sacudida en el acelerómetro del mando físico: latencia real hasta el actuador, sin equipo externo. Con ella se descubrió que el quinto byte del bloque de sesión Bluetooth fija cuánto háptico retiene el firmware del mando antes de sonar: con el valor de referencia que envían todos los puentes (0x40) el mando tarda 74 ms desde que recibe el informe; con 0x20, 42 ms y la misma continuidad. MadSense envía ahora 0x20 en ese byte (los cuatro del altavoz siguen en 0x40). Camino completo juego → actuador: 72-79 ms de mediana frente a 109-114 antes y 117-120 del puente comercial de referencia, mismo mando y misma noche. `MADSENSE_BT_HAPTIC_BUFFER=0x10` da 67 ms pero corta un 4 % de la vibración continua; por eso no es el valor por defecto. Estudio completo en `evidence/comparison/haptic-latency-audit.txt`.
+- **Altavoz escuchado y a su volumen real (01-11-2026).** El altavoz por Bluetooth se oyó por primera vez con `HapticLatencyProbe --speaker-test`, que manda pitidos por el DualSense virtual igual que un juego, sin tocar el mando físico. Sonaba bajo: MadSense enviaba 0x50 en el byte de volumen y el mando admite hasta 0x64, el tope que usan otras soluciones. Ahora se envía 0x64. Aun así el parry seguía sonando bajo: una escalera de tonos directa al mando mostró que la palanca real es la preganancia del altavoz (audio control 2, de 0 a 7), que la librería dejaba en 2; MadSense envía 7 (`speaker_pre_gain` en `controllers.json`). El audio que llega mientras el canal calienta se recorta a los tres bloques más recientes en vez de reproducirse troceado. Queda un chasquido al abrir el canal del altavoz coincidiendo con sonido (el mando enciende el amplificador); con el canal ya abierto no se produce, y un juego lo abre con silencio al arrancar. Detalle en `evidence/speaker-audit.txt`.
+- **Nivel del altavoz desde la ventana y la bandeja.** Fila ALTAVOZ DEL MANDO con ALTO, BAJO y APAGADO; el mismo menú en el icono de la bandeja. Cambia al instante, sin reconectar ni reiniciar el juego, y se recuerda. Cada nivel es una pareja fija de volumen y preganancia del mando (ALTO 0x64/7, BAJO 0x64/2, APAGADO 0/0). La preganancia alimenta el compresor del altavoz, así que sus pasos no son uniformes: un nivel intermedio (4) se probó y sonaba casi como ALTO, por eso hay tres niveles con hueco real y no un deslizador. En modo Xbox la fila se desactiva. `preferences.json` guarda ahora `{"mode","speaker"}`; el fichero antiguo con solo el modo se sigue leyendo.
+
+Detalles y mediciones en `RESULTADOS.txt`, `evidence/v04-validation.txt`, `evidence/comparison/haptic-latency-audit.txt` y `evidence/speaker-audit.txt`.

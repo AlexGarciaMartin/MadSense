@@ -1,6 +1,6 @@
 # Preparar y publicar el instalador de MadSense
 
-El repositorio es [AlexGarciaMartin/MadSense](https://github.com/AlexGarciaMartin/MadSense), GPL-3.0. La distribución actual es el instalador `MadSense-0.5.5-Setup.exe` de la release `v0.5.5`; `v0.4` conserva el ZIP histórico. **Compilar no publica una release ni modifica la descarga de la web**: esos pasos se realizan por separado.
+El repositorio [MadSense](https://github.com/AlexGarciaMartin/MadSense) se distribuye bajo GPL-3.0. El instalador de Windows, su SHA-256 y las notas se publican en la [última versión estable](https://github.com/AlexGarciaMartin/MadSense/releases/latest); `v0.4` conserva el ZIP histórico. **Compilar no publica una release ni modifica la descarga de la web.**
 
 ## Preparar el artefacto
 
@@ -15,11 +15,11 @@ La app se publica en una carpeta nueva de `.build/`. Si no se indica `-IsccPath`
 
 También descarga USBip 0.9.8.1 e HidHide 1.5.230 desde sus releases oficiales, comprueba sus SHA-256 y firmas Authenticode e incorpora esos paquetes al instalador. Las versiones, URLs y hashes se mantienen en `setup/dependencies.json`.
 
-Con `<Version>0.4.6</Version>` se generan:
+El script lee `<Version>` de `src/MadSense.csproj` y genera:
 
-- `dist/installer/MadSense-0.4.6-Setup.exe`
-- `dist/installer/MadSense-0.4.6-Setup.exe.sha256`
-- `dist/installer/MadSense-0.4.6-Setup.exe.json`
+- `dist/installer/MadSense-<versión>-Setup.exe`
+- `dist/installer/MadSense-<versión>-Setup.exe.sha256`
+- `dist/installer/MadSense-<versión>-Setup.exe.json`
 
 El JSON describe el commit, si había cambios sin confirmar, compilador y paquetes incorporados. No sustituye las pruebas del instalador. Para una release reproducible, confirma el código que se va a distribuir y vuelve a compilar desde ese estado limpio.
 
@@ -33,7 +33,7 @@ Parámetros de `tools/build-installer.ps1`:
 | `-DependencyDirectory` | Caché de los instaladores oficiales; no omite la verificación. |
 | `-InstallerTestBuild` | EXE de pruebas con identidad separada, helper simulado y arranque final desactivado. No distribuir. |
 
-`app/`, `dist/`, `.build/`, `.tools/`, `bin/`, `obj/` y los resultados locales no deben subirse como código. Comprueba `git status` antes de confirmar. El ZIP de `tools/build-release.ps1` es el formato histórico, no el nuevo procedimiento de distribución.
+`app/`, `dist/`, `.build/`, `.tools/`, `bin/`, `obj/` y los resultados locales no deben subirse como código. Comprueba `git status` antes de confirmar. `tools/build-release.ps1` llama al mismo empaquetador del instalador; no genera el ZIP histórico.
 
 ## Validar antes de publicar
 
@@ -48,7 +48,7 @@ La publicación no declara por sí sola que toda esta matriz esté superada. Reg
 
 ## Publicar próximas versiones
 
-Cuando se apruebe la versión, elige su número y actualiza `src/MadSense.csproj` y la versión visible de la app, si procede. No sobrescribas silenciosamente el ZIP existente ni reutilices su hash para el EXE nuevo.
+Cuando se apruebe la versión, elige su número y actualiza `src/MadSense.csproj`; la app muestra la versión del ensamblado. No sobrescribas silenciosamente el ZIP existente ni reutilices su hash para el EXE nuevo.
 
 Sube la rama para revisión, integra los cambios cuando corresponda y publica el instalador, su hash y las notas de esa versión en una nueva release o prerelease. Identifica en las notas las comprobaciones realizadas y las pendientes; no presentes como probados otros equipos o escenarios. Actualiza después los enlaces e instrucciones de la web y verifica que el SHA-256 publicado coincide con el EXE. Conserva el código exacto correspondiente a los binarios distribuidos bajo GPL-3.0.
 

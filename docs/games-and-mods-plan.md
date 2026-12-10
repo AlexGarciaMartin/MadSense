@@ -1,25 +1,25 @@
 # Juegos y mods
 
-Rama `feature/games-and-mods`. Estado al 4 de noviembre de 2026: función completa en la app, pendiente de la prueba de Alex antes de publicarla.
+La biblioteca se publicó en la [0.5.5](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.5). Este documento describe su comportamiento en la 0.5.7, incluido el flujo de mods introducido en la [0.5.6](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.6).
 
 ## Qué hace
 
-Una pantalla, **JUEGOS**, accesible desde el pie de la ventana principal y desde el menú de la bandeja. Lista todos los juegos instalados en el PC y, para cada uno, dice qué hace con el DualSense:
+**Juegos** se abre desde la cabecera de la ventana principal o desde la bandeja. Muestra los juegos detectados y qué funciones del DualSense reconoce cada uno:
 
 | Estado | Significado | De dónde sale |
 | --- | --- | --- |
 | DUALSENSE NATIVO | El juego usa hápticos o gatillos adaptativos por sí mismo | PCGamingWiki: campos `dualsense haptics support` / `dualsense adaptive trigger support` = true |
 | MOD DISPONIBLE · 1 CLIC | Existe un mod comunitario y MadSense lo instala con un botón | Catálogo MadSense (`src/Games/catalog.json`), entradas `helper`, `gamefolder`, `beamng` |
-| MOD INSTALADO | MadSense lo instaló; lo arranca con el juego y lo para al salir | Registro `%LOCALAPPDATA%\MadSense\mods\installed.json` |
+| MOD INSTALADO | MadSense lo instaló; si usa un auxiliar, el arranque automático requiere completar la preparación | Registro `%LOCALAPPDATA%\MadSense\mods\installed.json` |
 | MOD · INSTALACIÓN MANUAL | Existe un mod, pero vive tras un inicio de sesión (Nexus) o necesita un cargador externo | Catálogo, entradas `manual` |
 | MANDO PS, SIN FUNCIONES DUALSENSE | PCGamingWiki dice que acepta mandos PlayStation, sin hápticos ni gatillos | PCGamingWiki |
 | SIN SOPORTE DUALSENSE / SIN DATOS | PCGamingWiki lo niega, o no tiene ficha confirmada para esa edición | PCGamingWiki |
 
-El detalle muestra las seis funciones (hápticos, gatillos, altavoz, barra de luz, sensores, iconos), los modos de conexión que el juego reconoce, la atribución a PCGamingWiki (CC BY-NC-SA, enlazada) y, por cada mod, autor, licencia, qué añade y qué hará el botón.
+La ficha muestra primero el soporte nativo, con enlace a PCGamingWiki (CC BY-NC-SA), y separa los mods opcionales. En cada mod se distinguen los pasos de instalación, preparación y prueba; la ficha indica la autoría, la licencia, qué añade y qué hará el botón. El estado del receptor es global: recibir datos no identifica qué mod los envía ni garantiza efectos físicos.
 
 ## Biblioteca de juegos
 
-`GameLibrary` lee Steam (manifiestos `appmanifest_*.acf`, todas las bibliotecas de `libraryfolders.vdf`), Epic (`%ProgramData%\Epic\EpicGamesLauncher\Data\Manifests\*.item`), GOG Galaxy (registro `GOG.com\Games`), Ubisoft Connect (registro `Ubisoft\Launcher\Installs`), Xbox (`<unidad>:\XboxGames\*\Content\MicrosoftGame.config`) y la lista de desinstalación de Windows para los editores que no dejan otro rastro (EA, Rockstar, Blizzard, Riot, Bethesda…). Después mira las carpetas sueltas: `Games`, `Juegos`, `Jogos`, `Spiele`, `Jeux`, `Giochi`, `Gry` o `GOG Games` en la raíz de cada disco fijo y un nivel por debajo (`D:AlexJuegos`), `Games` en el perfil, la carpeta madre y la abuela de cada juego que un launcher ya registró (nunca una raíz de disco, Program Files ni AppData) y las carpetas que el usuario añade con el botón Carpeta… de la pantalla, guardadas en `%LOCALAPPDATA%MadSensegames-folders.json` y olvidadas desde la ficha del juego; cada subcarpeta con un ejecutable real (no desinstalador, redist ni crash handler) hasta cuatro niveles es un juego, con el nombre de la carpeta limpio de etiquetas y versión. Solo lee listados de directorio, acotados a 160 carpetas por candidato, y nunca cuenta dos veces lo que un launcher ya registró. Cada fuente se lee aislada; una ilegible no esconde las demás. Enfoque tomado del escáner de Zerk Sense 5 (MIT).
+`GameLibrary` lee Steam (manifiestos `appmanifest_*.acf`, todas las bibliotecas de `libraryfolders.vdf`), Epic (`%ProgramData%\Epic\EpicGamesLauncher\Data\Manifests\*.item`), GOG Galaxy (registro `GOG.com\Games`), Ubisoft Connect (registro `Ubisoft\Launcher\Installs`), Xbox (`<unidad>:\XboxGames\*\Content\MicrosoftGame.config`) y la lista de desinstalación de Windows para los editores que no dejan otro rastro (EA, Rockstar, Blizzard, Riot, Bethesda…). Después mira las carpetas sueltas: `Games`, `Juegos`, `Jogos`, `Spiele`, `Jeux`, `Giochi`, `Gry` o `GOG Games` en la raíz de cada disco fijo y un nivel por debajo (`D:\Alex\Juegos`), `Games` en el perfil, la carpeta madre y la abuela de cada juego que un launcher ya registró (nunca una raíz de disco, Program Files ni AppData) y las carpetas que el usuario añade con el botón Carpeta… de la pantalla, guardadas en `%LOCALAPPDATA%\MadSense\games-folders.json` y olvidadas desde la ficha del juego; cada subcarpeta con un ejecutable real (no desinstalador, redist ni crash handler) hasta cuatro niveles es un juego, con el nombre de la carpeta limpio de etiquetas y versión. Solo lee listados de directorio, acotados a 160 carpetas por candidato, y nunca cuenta dos veces lo que un launcher ya registró. Cada fuente se lee aislada; una ilegible no esconde las demás. Enfoque tomado del escáner de Zerk Sense 5 (MIT).
 
 ## Receptor de mods (protocolo DSX)
 
@@ -31,7 +31,7 @@ Lo que un mod posee (cada gatillo, barra de luz, LED de jugador, LED del micro) 
 
 La ventana principal enciende una lámpara **MOD** mientras un mod envía paquetes (últimos 10 s). Si el puerto está ocupado (DSX abierto), se registra en el log con el aviso correspondiente.
 
-Comprobación: `tools/mod-client.ps1` envía la secuencia de un mod real y muestra las respuestas; `tools/mod-soak-check.ps1` lo hace contra la compilación de la rama en modo `--soak` y lee los contadores del log. `tests/MadSense.Installer.Tests/ModReceiverTests.cs` cubre parseo, mapeo de modos, prioridad sobre el juego, respuesta y puerto ocupado.
+Comprobación: `tools/mod-client.ps1` envía la secuencia de un mod real y muestra las respuestas; `tools/mod-soak-check.ps1` lo hace contra la compilación local en modo `--soak` y lee los contadores del log. `tests/MadSense.Installer.Tests/ModReceiverTests.cs` cubre parseo, mapeo de modos, prioridad sobre el juego, respuesta y puerto ocupado.
 
 ## Catálogo e instalación
 
@@ -39,7 +39,7 @@ Comprobación: `tools/mod-client.ps1` envía la secuencia de un mod real y muest
 
 | Tipo | Qué hace Instalar | Ejemplos |
 | --- | --- | --- |
-| `helper` | Descarga, verifica, extrae en `%LOCALAPPDATA%\MadSense\mods\<id>\`; `ModRunner` lo arranca cuando detecta el juego en marcha y lo cierra al salir | WF2_DSX, RacingDSX, dr2ds, Race Element |
+| `helper` | Descarga, verifica y extrae en `%LOCALAPPDATA%\MadSense\mods\<id>\`. Si la preparación está completa y el arranque automático está habilitado, `ModRunner` lo inicia cuando detecta el juego y lo cierra al salir. | WF2_DSX, RacingDSX, Race Element |
 | `gamefolder` | Descarga, verifica, copia a la carpeta del juego **sin sobrescribir nada** (si un archivo existe, no se instala); Desinstalar borra solo lo copiado | Dying Light DualSense mod |
 | `beamng` | Deja el zip del mod en la carpeta `mods` del perfil de BeamNG.drive | DualSense integration via DSX |
 | `manual` | Solo página y pasos: descarga tras inicio de sesión (Nexus) o cargador externo (ScriptHook, SKSE, ASI Loader, MelonLoader) | Cyberpunk 2077, RDR2, Control, God of War, Skyrim SE, GTA V, GTASense, art of rally… |
@@ -51,7 +51,8 @@ Protecciones del instalador: tamaño máximo, rechazo de rutas fuera del destino
 - Nexus Mods exige inicio de sesión para descargar; esos mods se muestran con su página, no se instalan.
 - PCGamingWiki: 60 consultas/minuto como máximo; MadSense espera 2,1 s entre consultas, cachea 30 días y se detiene un minuto tras un 403/429. Un juego sin ficha o cuya edición no coincide por AppID queda en SIN DATOS, nunca en "no compatible".
 - Los helpers de telemetría (Forza, DiRT) necesitan activar la salida de datos del juego; se explica en la ficha, no se automatiza todavía.
-- No se ha probado un mod con un juego real en este PC (no hay ninguno de la lista instalado); el receptor se probó con paquetes reales de la secuencia de un mod y el instalador con paquetes de prueba.
+- El mod antiguo de GTA V no se ofrece para Enhanced. dr2ds no se ofrece para nuevas instalaciones; las copias existentes se pueden desinstalar.
+- La validación publicada de la 0.5.6 no incluye instalar mods reales ni comprobar sus efectos físicos en juegos. Las pruebas del receptor y del instalador no sustituyen esa comprobación.
 
 ## Fuentes
 

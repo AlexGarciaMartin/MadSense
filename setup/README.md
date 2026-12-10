@@ -1,6 +1,6 @@
 # Instalador de Windows de MadSense
 
-El paquete `0.4.6` genera `MadSense-0.4.6-Setup.exe`, con la app y la instalación en seis idiomas. Esta revisión limita la comprobación automática de actualizaciones a una sola consulta por arranque. La compilación no publica una release ni cambia automáticamente la descarga de la web.
+El instalador de Windows se publica con la app en seis idiomas en la [última versión estable](https://github.com/AlexGarciaMartin/MadSense/releases/latest). El script toma la versión de `src/MadSense.csproj` y genera `MadSense-<versión>-Setup.exe`. Compilar no publica una release ni cambia automáticamente la descarga de la web.
 
 ## Diseño y alcance
 
@@ -22,9 +22,9 @@ Una copia de desarrollo en otra carpeta no es el destino de la actualización. E
 
 ## Avisos de actualización
 
-La app consulta el manifiesto público de la web una sola vez por arranque, 15 segundos después de iniciarse. No repite la consulta si sigue abierta ni al recuperar la ventana desde la bandeja. Una nueva versión convierte el recuadro de versión en una acción de descarga y añade un punto al icono de la bandeja; ese menú permite **Buscar actualizaciones** manualmente. No muestra una ventana emergente ni detiene el mando.
+La app consulta el manifiesto público de la web una sola vez por arranque, 15 segundos después de iniciarse. No repite la consulta al restaurar la ventana. Desde la bandeja se puede usar **Buscar actualizaciones** en cualquier momento.
 
-Al pulsar la descarga, el navegador abre el instalador oficial de GitHub. La instalación solo comienza cuando el usuario ejecuta ese archivo; conserva preferencias y usa el protocolo de mantenimiento existente. Las versiones `0.4.4` y anteriores necesitan una primera actualización manual para recibir estos avisos.
+Desde 0.4.9, **Actualizar** descarga el instalador en la caché, verifica el descriptor firmado y la integridad del EXE, y pide confirmación antes de cerrar MadSense y aplicar la actualización. Conserva preferencias y vuelve a abrir la app. Para versiones anteriores a 0.4.9, incluida la serie de pruebas 0.4.8.x, cierra la app e instala manualmente la [versión estable](https://github.com/AlexGarciaMartin/MadSense/releases/latest) encima. Consulta [publicación](../PUBLICAR.md) para el manifiesto y el descriptor firmado.
 
 ## Idioma de la aplicación
 
@@ -124,7 +124,8 @@ Para probar el asistente completo sin modificar los drivers:
 
 ```powershell
 .\tools\build-installer.ps1 -InstallerTestBuild
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\installer\test-setup.ps1 -Installer .\dist\installer\MadSense-0.4.6-Setup-TEST.exe
+$version = ([xml](Get-Content .\src\MadSense.csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\installer\test-setup.ps1 -Installer ".\dist\installer\MadSense-$version-Setup-TEST.exe"
 ```
 
 El build `TEST` usa identidad, nombre y carpeta distintos, simula el helper de controladores y no abre la app al terminar. La prueba **sí copia y elimina sus propios archivos, crea su acceso de Inicio y registra su propio desinstalador en HKCU**. Verifica hash y metadatos del EXE de prueba antes de lanzarlo; rechaza el EXE normal.
@@ -133,9 +134,9 @@ La simulación mantiene la exigencia de PowerShell de 64 bits. Antes de los esce
 
 Los escenarios cubren instalación, actualización conservando preferencias, desinstalación, error de driver, petición de reinicio, error de autorización y bloqueo cuando no se puede restaurar el diario. Evidencias del asistente en `.build/installer-qa/`. El build de prueba admite `/TESTSCENARIO=normal`, `driver-failure`, `reboot` o `register-failure`; esos escenarios no pertenecen al producto normal.
 
-## Matriz manual antes de una release
+## Evidencias históricas y matriz manual
 
-La instalación real en el PC de desarrollo ya ha confirmado la carpeta por usuario, la autorización exacta del EXE en HidHide y el arranque con DualSense por Bluetooth, USBip y reenvío de audio activos con dependencias existentes.
+Las comprobaciones de noviembre descritas abajo corresponden a builds anteriores. Las [notas de la 0.5.7](https://github.com/AlexGarciaMartin/MadSense/releases/tag/v0.5.7) recogen las comprobaciones del instalador en seis idiomas, no una repetición de toda la matriz de instalación y hardware.
 
 El 2 de noviembre de 2026 se desinstalaron MadSense, USBip e HidHide y se reinició Windows 11 x64 (build 26200). Antes de reinstalar se comprobó que no quedaban la carpeta de la app, los registros de desinstalación ni los servicios y paquetes de esos drivers. El Setup de producción instaló ambos componentes, autorizó su EXE en HidHide, registró la app en el perfil del usuario y pidió reiniciar sin abrir MadSense. El helper devolvió `Success=1`, `NeedsInstall=0` y `RebootRequired=1`; la autorización devolvió `Success=1` y `RegistrationPending=0`. El código final del proceso Setup no quedó capturado, por lo que no se da por verificado en esta ejecución. Las evidencias locales están en `.build/fresh-driver-qa-20261102-032438/` y no se publican porque contienen rutas e identificadores del equipo.
 
